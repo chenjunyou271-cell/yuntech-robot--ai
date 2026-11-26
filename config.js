@@ -1,3 +1,3 @@
 window.APP_CONFIG = {
-  API_BASE_URL: "https://cure-flex-fortune-catalogs.trycloudflare.com",
+  API_BASE_URL: "https://yuntech-robot-ai.tail397cc0.ts.net",
 };
