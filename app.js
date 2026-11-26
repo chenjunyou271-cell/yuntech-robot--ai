@@ -10,6 +10,7 @@ const $ = (id) => document.getElementById(id);
 const chatBox = $("chatBox"), chatWindow = $("chatWindow"), chatForm = $("chatForm");
 const userInput = $("userInput"), sendBtn = $("sendBtn"), statsModal = $("statsModal");
 const statsBody = $("statsBody"), overlay = $("modalOverlay"), topicContainer = $("topicContainer");
+const recentTurns = [];
 
 function appendMessage(role, text, sources = []) {
   const message = document.createElement("div");
@@ -69,11 +70,16 @@ async function sendMessage(messageText) {
   setSending(true);
   const loading = appendLoading();
   try {
-    const response = await fetch(apiUrl("/api/chat"), {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({message: text})});
+    const response = await fetch(apiUrl("/api/chat"), {
+      method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({message: text, history: recentTurns}),
+    });
     const data = await response.json().catch(() => ({}));
     loading.remove();
     if (!response.ok) throw new Error(data.detail || "伺服器暫時無法回答");
     appendMessage("agent", data.answer, data.sources || []);
+    recentTurns.push({question: (data.context_question || text).slice(0, 2400), answer: data.answer.slice(0, 1600)});
+    if (recentTurns.length > 3) recentTurns.shift();
   } catch (error) {
     loading.remove();
     appendMessage("agent", `發生錯誤：${error.message}`);
