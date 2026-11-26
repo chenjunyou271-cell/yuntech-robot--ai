@@ -4,7 +4,11 @@ on:
   push:
     branches: ["main"]
     paths:
-      - "專題網頁/**"
+      - "index.html"
+      - "style.css"
+      - "app.js"
+      - "config.js"
+      - "yuntech-logo.png"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -31,8 +35,7 @@ jobs:
       - name: Prepare frontend
         run: |
           mkdir _site
-          cp -R "專題網頁/." _site/
-          cp yuntech-logo.png _site/yuntech-logo.png
+          cp index.html style.css app.js config.js yuntech-logo.png _site/
       - name: Upload frontend
         uses: actions/upload-pages-artifact@v3
         with:
